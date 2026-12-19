@@ -1,0 +1,44 @@
+/* results surface styles. Use tokens from tokens.css. */
+.result-form fieldset {
+  border: 1px solid var(--auction-divider);
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: var(--auction-surface);
+}
+.result-form legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+.participant-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  align-items: end;
+  padding: 8px;
+  border: 1px dashed var(--auction-input-border);
+  border-radius: 8px;
+}
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.settle-card textarea[readonly] {
+  width: 100%;
+  background: var(--auction-surface-muted);
+  color: var(--auction-text);
+  font: inherit;
+}
+.settle-card h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.download {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+
+/* a11y: 44px target for disclosure toggles */
+.result-form summary, main details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }

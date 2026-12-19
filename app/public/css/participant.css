@@ -1,0 +1,53 @@
+/* participant surface styles. Use tokens from tokens.css. */
+.win-photo { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; }
+.rules .rule-list { padding-left: 22px; margin: 0; }
+.rules .rule-list li + li { margin-top: 8px; }
+.wins .panel, .rules .panel { overflow-wrap: anywhere; }
+/* The cause: registry numbers as a compact inline list. */
+.cause-registry { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.cause-registry div { display: flex; gap: 6px; }
+.cause-registry dt { color: var(--auction-text-secondary); }
+.cause-registry dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* A tappable Benevity QR keeps the plain QR look. */
+.qr-link { display: block; flex: none; border-radius: 4px; }
+
+/* The cause page reuses the transfer field styles. */
+.rules .transfer { border-top: 1px solid var(--auction-divider); padding-top: 10px; }
+.rules .transfer-fields { margin: 0; display: grid; gap: 8px; }
+.rules .transfer-field dt { font-size: 0.875rem; color: var(--auction-text-secondary); }
+.rules .transfer-field dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rules .copy-value { user-select: all; -webkit-user-select: all; font-variant-numeric: tabular-nums; font-weight: 600; }
+.rules .transfer .btn { min-height: 36px; padding-block: 4px; }
+
+/* My wins: the direct transfer fallback sits below Benevity and stays collapsed until opened. */
+.wins .transfer { border-top: 1px solid var(--auction-divider); padding-top: 10px; }
+.wins .transfer > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.wins .transfer > summary { list-style: none; gap: 8px; color: var(--auction-action); }
+.wins .transfer > summary::-webkit-details-marker { display: none; }
+.wins .transfer > summary::before { content: '▸'; display: inline-block; transition: transform 0.15s; }
+.wins .transfer[open] > summary::before { transform: rotate(90deg); }
+.wins .transfer-fields { margin: 0; display: grid; gap: 8px; }
+.wins .transfer-field dt { font-size: 0.875rem; color: var(--auction-text-secondary); }
+.wins .transfer-field dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wins .copy-value { user-select: all; -webkit-user-select: all; font-variant-numeric: tabular-nums; font-weight: 600; }
+.wins .transfer .btn { min-height: 36px; padding-block: 4px; }
+.wins .transfer-qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+.wins .transfer-qr .qr { width: 132px; height: 132px; }
+@media (max-width: 560px) {
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 16px; }
+  .filters label { min-width: 0; }
+  .filters select { width: 100%; min-height: 44px; }
+  .lot-card .copy { padding: 14px; }
+  .lot-card .copy > .row .btn { min-height: 44px; }
+  .catalog-heading { padding-inline: 0; }
+  .cause-card { flex-direction: column; align-items: stretch; }
+  .payment-instructions { flex-wrap: wrap; }
+  .cause-intro { grid-template-columns: 1fr; }
+}
+
+/* Lot card: the photo and the title open the lot, like the "Zobacz przedmiot" button. */
+.lot-card-image { display: block; }
+.lot-card-title { color: inherit; text-decoration: none; }
+.lot-card-title:hover, .lot-card-title:focus-visible { text-decoration: underline; }
+.lot-card-image:hover img { filter: brightness(0.96); }

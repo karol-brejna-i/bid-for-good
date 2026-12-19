@@ -1,0 +1,13 @@
+/* App additions on top of the ported mock styles. Uses tokens from tokens.css only. */
+.account { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.link-button { background: none; border: 0; padding: 0; color: var(--auction-action); text-decoration: underline; font: inherit; cursor: pointer; min-height: 44px; }
+.cause-card { gap: 16px; flex-wrap: wrap; }
+.cause-card .row { gap: 16px; align-items: center; }
+.cause-card .cause-logo { width: 56px; height: 56px; object-fit: contain; }
+.form-error { margin-bottom: 8px; }
+[aria-invalid='true'] { border-color: var(--auction-status-error-text) !important; }
+h1:focus { outline: none; }
+h1:focus-visible { outline: 3px solid var(--auction-focus); outline-offset: 3px; }
+/* 44px touch targets for shell links and controls (a11y review, M4). */
+.wordmark, .footer a, .back-link { display: inline-flex; align-items: center; min-height: 44px; }
+.language button { min-width: 44px; }

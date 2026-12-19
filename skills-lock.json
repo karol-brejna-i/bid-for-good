@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "sqlite-ops": {
+      "commit": "25a03abe26f6c595243a81104e831ab8c597bdbf",
+      "computedHash": "17a9acfb9b3ed0f4abb8686bcca47c02d96332b05e05907e9e176e408665b0a7",
+      "skillPath": "skills/sqlite-ops/SKILL.md",
+      "source": "0xdarkmatter/claude-mods",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

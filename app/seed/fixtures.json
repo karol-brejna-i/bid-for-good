@@ -1,0 +1,38 @@
+{
+  "cause": {
+    "name": "Demo Community Fund",
+    "summary_pl": "Fikcyjny beneficjent do testowania aukcji. Nie wpłacaj pieniędzy.",
+    "summary_en": "A fictional beneficiary for trying the auction. Do not send money.",
+    "website": "https://example.org/",
+    "krs": "DEMO-KRS",
+    "nip": "DEMO-NIP",
+    "regon": "DEMO-REGON"
+  },
+  "rules": {
+    "pl": ["To aukcja pokazowa. Fanty i dane kontaktowe są fikcyjne.", "Oferty nie powodują żadnych płatności."],
+    "en": ["This is a demo auction. Lots and contact details are fictional.", "Bids do not cause any payments."]
+  },
+  "categories": [
+    { "key": "item", "pl": "Przedmiot", "en": "Item" },
+    { "key": "service", "pl": "Usługa", "en": "Service" }
+  ],
+  "lots": [
+    { "number": "01", "category": "item", "title_pl": "Lampka biurkowa", "title_en": "Desk lamp", "description_pl": "Mała lampka z regulowanym ramieniem.", "description_en": "A small lamp with an adjustable arm.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "opening_price_pln": 80, "donor_name": "Darczyńca Testowy 01" },
+    { "number": "02", "category": "service", "title_pl": "Lekcja kaligrafii", "title_en": "Calligraphy lesson", "description_pl": "Godzinna lekcja dla początkujących.", "description_en": "A one-hour lesson for beginners.", "fulfillment_pl": "Termin do uzgodnienia.", "fulfillment_en": "Date by arrangement.", "image": "lots/demo.png", "sample": true, "donor_name": "Darczyńca Testowy 02" },
+    { "number": "03", "category": "service", "title_pl": "Spacer fotograficzny", "title_en": "Photography walk", "description_pl": "Ćwiczenia z kompozycji w plenerze.", "description_en": "Outdoor composition exercises.", "fulfillment_pl": "Termin do uzgodnienia.", "fulfillment_en": "Date by arrangement.", "image": null, "sample": true, "opening_price_pln": 50, "donor_name": "Darczyńca Testowy 03" },
+    { "number": "04", "category": "item", "title_pl": "Podstawka z korka", "title_en": "Cork trivet", "description_pl": "Podstawka pod gorące naczynia.", "description_en": "A trivet for hot dishes.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "opening_price_pln": 30, "donor_name": "Darczyńca Testowy 04" },
+    { "number": "05", "category": "item", "title_pl": "Zestaw kostek do gry", "title_en": "Dice set", "description_pl": "Sześć kolorowych kostek.", "description_en": "Six colorful dice.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "opening_price_pln": 30, "donor_name": "Darczyńca Testowy 05" },
+    { "number": "06", "category": "item", "title_pl": "Etui na okulary", "title_en": "Glasses case", "description_pl": "Miękkie etui z filcu.", "description_en": "A soft felt case.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "donor_name": "Darczyńca Testowy 06" },
+    { "number": "07", "category": "item", "title_pl": "Zakładka magnetyczna", "title_en": "Magnetic bookmark", "description_pl": "Komplet dwóch zakładek.", "description_en": "A pair of bookmarks.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "opening_price_pln": 1, "donor_name": "Darczyńca Testowy 07" },
+    { "number": "08", "category": "item", "title_pl": "Piórnik płócienny", "title_en": "Canvas pencil case", "description_pl": "Piórnik zapinany na zamek.", "description_en": "A zippered pencil case.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "opening_price_pln": 15, "donor_name": "Darczyńca Testowy 08" },
+    { "number": "09", "category": "item", "title_pl": "Tabliczka na zamówienie", "title_en": "Custom sign", "description_pl": "Mała tabliczka z wybranym napisem.", "description_en": "A small sign with custom text.", "fulfillment_pl": "Napis do uzgodnienia.", "fulfillment_en": "Text by arrangement.", "image": null, "sample": true, "voucher": true, "donor_name": "Darczyńca Testowy 09" },
+    { "number": "10", "category": "service", "title_pl": "Lekcja harmonijki", "title_en": "Harmonica lesson", "description_pl": "Podstawy gry dla początkujących.", "description_en": "Playing basics for beginners.", "fulfillment_pl": "Termin do uzgodnienia.", "fulfillment_en": "Date by arrangement.", "image": null, "sample": true, "donor_name": "Darczyńca Testowy 10" },
+    { "number": "11", "category": "service", "title_pl": "Warsztat origami", "title_en": "Origami workshop", "description_pl": "Nauka składania papierowych figur.", "description_en": "Learn to fold paper figures.", "fulfillment_pl": "Termin do uzgodnienia.", "fulfillment_en": "Date by arrangement.", "image": null, "sample": true, "donor_name": "Darczyńca Testowy 11" },
+    { "number": "12", "category": "item", "title_pl": "Etykiety z własnym tekstem", "title_en": "Custom labels", "description_pl": "Dziesięć etykiet na pudełka.", "description_en": "Ten labels for storage boxes.", "fulfillment_pl": "Napisy do uzgodnienia.", "fulfillment_en": "Text by arrangement.", "image": null, "sample": true, "voucher": true, "donor_name": "Darczyńca Testowy 12" },
+    { "number": "13", "category": "service", "title_pl": "Warsztat oddechowy", "title_en": "Breathing workshop", "description_pl": "Wprowadzenie do prostych ćwiczeń oddechowych.", "description_en": "An introduction to simple breathing exercises.", "fulfillment_pl": "Termin do uzgodnienia.", "fulfillment_en": "Date by arrangement.", "image": null, "sample": true, "donor_name": "Darczyńca Testowy 13" },
+    { "number": "14", "category": "item", "title_pl": "Notes w kratkę", "title_en": "Grid notebook", "description_pl": "Mały notes do szkiców.", "description_en": "A pocket notebook for sketches.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "opening_price_pln": 15, "donor_name": "Darczyńca Testowy 14" },
+    { "number": "15", "category": "item", "title_pl": "Pudełko na herbatę", "title_en": "Tea box", "description_pl": "Pudełko z trzema przegródkami.", "description_en": "A box with three compartments.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "donor_name": "Darczyńca Testowy 15" },
+    { "number": "16", "category": "item", "title_pl": "Uchwyt na telefon", "title_en": "Phone stand", "description_pl": "Stojak na biurko.", "description_en": "A stand for a desk.", "fulfillment_pl": "Odbiór u organizatora.", "fulfillment_en": "Collect from an organizer.", "image": null, "sample": true, "donor_name": "Darczyńca Testowy 16" },
+    { "number": "17", "category": "service", "title_pl": "Konsultacja ogrodnicza", "title_en": "Gardening consultation", "description_pl": "Wybór roślin do małej przestrzeni.", "description_en": "Help choosing plants for a small space.", "fulfillment_pl": "Termin do uzgodnienia.", "fulfillment_en": "Date by arrangement.", "image": null, "sample": true, "donor_name": "Darczyńca Testowy 17" }
+  ]
+}

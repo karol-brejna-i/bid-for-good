@@ -1,0 +1,36 @@
+/* stage surface styles. Use tokens from tokens.css. */
+.stage { overflow: hidden; }
+.stage header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.stage-offline {
+  border: 2px solid var(--auction-stage-text);
+  border-radius: 8px;
+  padding: 2px 12px;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.stage-offline[hidden] { display: none; }
+.stage-link { font-weight: 800; overflow-wrap: anywhere; }
+.stage-footer .row { display: flex; align-items: center; gap: 16px; }
+.stage-footer p { max-width: 38ch; }
+.stage-body.no-media .big-amount { font-size: clamp(3rem, 8vw, 9rem); }
+.stage-body { min-height: 0; }
+.stage-copy { min-height: 0; }
+.print-toolbar .btn { min-height: 44px; }
+.print-page .lot-url { font-weight: 700; word-break: break-all; }
+.print-page .print-foot { display: grid; gap: 2px; border-top: 1px solid #888; padding-top: 6px; }
+.print-page .print-foot p { margin: 0; }
+.print-page .qr { width: 120px; height: 120px; }
+@media print {
+  .print-sheet { break-after: page; page-break-after: always; }
+  .print-sheet:last-child { break-after: auto; page-break-after: auto; }
+  .print-page td { height: 24px; }
+  .print-page td:nth-child(2) { width: 28%; }
+  .print-page td:nth-child(3) { width: 28%; }
+  .print-page { gap: 8px; }
+}
+
+/* a11y: keep the print sheet inside a 360px viewport */
+.print-page, .print-page > * { min-width: 0; }
+.print-page .print-top { flex-wrap: wrap; }
+.print-page table { width: 100%; table-layout: fixed; }
+.print-page th, .print-page td { overflow-wrap: anywhere; }

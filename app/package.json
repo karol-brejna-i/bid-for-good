@@ -1,0 +1,42 @@
+{
+  "name": "charity-auction",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.ts",
+    "import-lots": "node --env-file-if-exists=.env scripts/import-lots.ts",
+    "seed": "node --env-file-if-exists=.env scripts/seed.ts",
+    "reset": "node --env-file-if-exists=.env scripts/reset.ts",
+    "reset:activity": "node --env-file-if-exists=.env scripts/reset.ts --keep-lots",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "rehearsal": "playwright test e2e/rehearsal.spec.ts",
+    "typecheck": "tsc --noEmit",
+    "tmux:start": "bash scripts/tmux.sh start",
+    "tmux:stop": "bash scripts/tmux.sh stop",
+    "tmux:status": "bash scripts/tmux.sh status",
+    "backup": "node --env-file-if-exists=.env scripts/backup.ts",
+    "load-check": "node --env-file-if-exists=.env scripts/load-check.ts",
+    "mail:test": "node --env-file-if-exists=.env scripts/mail-test.ts",
+    "alert:test": "node --env-file-if-exists=.env scripts/alert-test.ts",
+    "bootstrap": "node --env-file-if-exists=.env scripts/bootstrap.ts"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/qrcode": "^1.5.5",
+    "jsqr": "^1.4.0",
+    "typescript": "^5.9.0"
+  }
+}

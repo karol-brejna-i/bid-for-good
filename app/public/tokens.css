@@ -1,0 +1,33 @@
+:root {
+  /* Auction palette. */
+  --auction-action: #0054ae;
+  --auction-action-hover: #00377c;
+  --auction-action-pressed: #001e50;
+  --auction-on-action: #ffffff;
+  --auction-canvas: #edf3f7;
+  --auction-surface: #ffffff;
+  --auction-surface-muted: #f4f8fb;
+  --auction-selection: #e9f2fc;
+  --auction-text: #182c3c;
+  --auction-text-secondary: #4a5d6d;
+  --auction-divider: #cdd9e2;
+  --auction-input-border: #6d8193;
+  --auction-focus: #0054ae;
+  --auction-focus-on-dark: #a9dcff;
+
+  --auction-status-success-text: #1b6147;
+  --auction-status-success-surface: #e2f3ea;
+  --auction-status-pending-text: #714b16;
+  --auction-status-pending-surface: #fff1d0;
+  --auction-status-neutral-text: #344d61;
+  --auction-status-neutral-surface: #e4ecf3;
+  --auction-status-error-text: #982b3b;
+  --auction-status-error-surface: #fbe8e8;
+
+  --auction-stage: #102b43;
+  --auction-stage-text: #f5faff;
+  --auction-stage-secondary: #d4e6f5;
+  --auction-stage-highlight: #c1e7fb;
+  --auction-stage-footer: #e3eff8;
+  --auction-event-accent: #ffe0a1;
+}

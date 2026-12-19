@@ -1,0 +1,7 @@
+/* organizer surface styles (catalog, edit, stage, roles). Tokens only. */
+.side-nav a:empty { display: none; }
+.organizer-photo { max-width: 16rem; max-height: 12rem; border-radius: var(--auction-radius, 8px); display: block; }
+.lot-photo-preview { margin-top: 0.5rem; }
+.fields textarea { min-height: 6rem; }
+.form-error .btn { margin-left: 0.5rem; }
+.fields .span-full { grid-column: 1 / -1; }

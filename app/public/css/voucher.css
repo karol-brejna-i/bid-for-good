@@ -1,0 +1,180 @@
+/* Vouchers (public/js/stage/voucher.js): festive A5 landscape card with a tear-off stub, two per A4 portrait sheet.
+   Background artwork: put a 2480×1748 px (A5 landscape at 300 dpi) PNG/WebP with an empty light centre at
+   /assets/voucher-frame.webp (or an SVG) and set --voucher-art: url(/assets/voucher-frame.webp) below. Set
+   --v-panel to a translucent paper colour (for example rgba(255, 250, 241, 0.86)) to let the art show behind the
+   text panels. Without art the card uses the CSS-only frame. */
+:root {
+  --voucher-art: none;
+  --v-green: #1f4d3b;
+  --v-green-soft: #e6efe9;
+  --v-red: #9e2a2b;
+  --v-gold: #b8892f;
+  --v-paper: #fffaf1;
+  --v-panel: var(--v-paper);
+  --v-ink: #262626;
+  --v-muted: #5b5b5b;
+}
+
+.voucher-print { display: grid; justify-content: center; gap: 24px; padding: 24px 12px 48px; background: var(--auction-canvas); }
+.voucher-sheet { width: 210mm; display: grid; background: white; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15); }
+
+.voucher {
+  position: relative;
+  box-sizing: border-box;
+  width: 210mm;
+  height: 148.5mm;
+  padding: 7mm; /* keeps content clear of printer dead zones */
+  display: grid;
+  grid-template-columns: 1fr 46mm;
+  grid-template-rows: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--v-ink);
+  background: var(--voucher-art) center / cover no-repeat, var(--v-green);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.voucher + .voucher { border-top: 0.3mm dashed #999; }
+.voucher + .voucher::before { content: '✂'; position: absolute; top: -2.6mm; left: 4mm; font-size: 4mm; line-height: 1; color: #777; background: white; }
+
+.v-en { display: block; font-size: 0.78em; font-weight: 400; color: var(--v-muted); }
+.v-line { display: block; border-bottom: 0.3mm solid var(--v-ink); height: 6mm; margin-bottom: 1mm; }
+
+.v-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+  padding: 5mm 6mm;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--v-panel);
+  border: 0.6mm solid var(--v-gold);
+  outline: 0.3mm solid var(--v-gold);
+  outline-offset: -1.6mm;
+  border-radius: 2mm 0 0 2mm;
+}
+.v-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; font-size: 2.9mm; font-weight: 600; color: var(--v-green); letter-spacing: 0.02em; text-transform: uppercase; }
+.v-top .v-en { text-transform: none; letter-spacing: 0; }
+.v-top::before { content: '❄'; color: var(--v-gold); font-size: 4mm; }
+
+.v-body { display: grid; grid-template-columns: 62mm 1fr; gap: 5mm; align-items: start; }
+.v-art { margin: 0; aspect-ratio: 14 / 9; border-radius: 1.5mm; overflow: hidden; border: 0.6mm solid var(--v-gold); background: var(--v-green-soft); display: grid; place-items: center; }
+.v-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-art-empty { font-size: 14mm; color: var(--v-green); opacity: 0.5; }
+
+.v-text { min-width: 0; display: grid; gap: 1.2mm; }
+.v-kicker { margin: 0; font-size: 3.2mm; font-weight: 600; color: var(--v-red); text-transform: uppercase; letter-spacing: 0.06em; }
+.v-kicker .v-en { display: inline; white-space: nowrap; margin-left: 2mm; text-transform: none; letter-spacing: 0; }
+.v-title { margin: 0; font-family: Instrument, Georgia, serif; font-weight: 400; font-size: 8.8mm; line-height: 1.05; color: var(--v-green); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.v-title-en { margin: 0; font-size: 3.6mm; color: var(--v-muted); font-style: italic; }
+
+.v-people { margin: 2mm 0 0; display: grid; gap: 2mm; }
+.v-people > div { display: grid; grid-template-columns: 14mm 1fr; align-items: end; gap: 2mm; }
+.v-people dt { font-size: 3mm; font-weight: 600; color: var(--v-green); }
+.v-people dt .v-en { font-size: 2.4mm; }
+.v-people dd { margin: 0; font-size: 4.6mm; font-weight: 600; border-bottom: 0.3mm solid var(--v-gold); min-height: 7mm; padding-bottom: 0.5mm; overflow-wrap: anywhere; }
+
+.v-desc, .v-terms { margin: 0; font-size: 2.9mm; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.v-desc { -webkit-line-clamp: 5; }
+.v-terms { padding: 1.5mm 2.5mm; background: var(--v-green-soft); border-radius: 1mm; font-size: 2.7mm; -webkit-line-clamp: 3; }
+.v-desc .v-en, .v-terms .v-en { display: inline; font-size: 1em; }
+
+.v-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; }
+.v-thanks { margin: 0; font-size: 3.1mm; color: var(--v-red); }
+.v-thanks strong { color: var(--v-green); }
+.v-sign { width: 42mm; flex: none; font-size: 2.6mm; text-align: center; color: var(--v-muted); }
+
+.v-stub {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+  padding: 5mm 4mm;
+  background: var(--v-panel);
+  border: 0.6mm solid var(--v-gold);
+  border-left: 0.5mm dashed var(--v-green);
+  border-radius: 0 2mm 2mm 0;
+  font-size: 2.6mm;
+}
+.v-stub-no { margin: 0; font-family: Instrument, Georgia, serif; font-size: 6mm; color: var(--v-green); }
+.v-code-label { margin: 0; font-weight: 600; color: var(--v-green); }
+.v-code { margin: -1.5mm 0 1mm; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 3.6mm; font-weight: 700; letter-spacing: 0.04em; word-break: break-all; }
+.v-field { font-size: 2.5mm; color: var(--v-muted); }
+.v-stub-hint { margin: auto 0 0; font-size: 2.3mm; color: var(--v-muted); }
+
+@page voucher { size: A4 portrait; margin: 0; }
+@media print {
+  .voucher-print { display: block; padding: 0; background: none; }
+  .voucher-sheet { page: voucher; box-shadow: none; height: 297mm; break-after: page; page-break-after: always; }
+  .voucher-sheet:last-child { break-after: auto; page-break-after: auto; }
+}
+@media screen and (max-width: 860px) {
+  .voucher-print { overflow-x: auto; justify-content: start; }
+}
+
+/* ---- Compact style: A6 landscape (148.5 × 105 mm), four per A4 landscape sheet, black on white.
+   No fills or images, so it prints the same with or without "Background graphics" and on B&W printers. */
+.voucher-sheet-compact {
+  width: 297mm;
+  height: 210mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+.vc {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6mm 6.5mm; /* clear of printer dead zones */
+  display: grid;
+  grid-template-columns: 1fr 33mm;
+  grid-template-rows: 100%;
+  gap: 4mm;
+  font-family: Inter, system-ui, sans-serif;
+  color: #000;
+  background: white;
+}
+/* cut lines on the inner edges only */
+.vc:nth-child(odd) { border-right: 0.25mm dashed #777; }
+.vc:nth-child(-n + 2) { border-bottom: 0.25mm dashed #777; }
+.vc .v-en { color: #444; }
+
+.vc-main { min-width: 0; display: flex; flex-direction: column; gap: 1.6mm; overflow: hidden; }
+.vc-top { margin: 0; font-size: 2.3mm; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: 1.2mm; border-bottom: 0.4mm solid #000; }
+.vc-top .v-en { display: inline; margin-left: 1.5mm; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.vc-kicker { margin: 0.5mm 0 0; font-size: 2.6mm; text-transform: uppercase; letter-spacing: 0.06em; }
+.vc-kicker span { text-transform: none; letter-spacing: 0; color: #444; }
+.vc-title { margin: 0; font-family: Instrument, Georgia, serif; font-weight: 400; font-size: 6.6mm; line-height: 1.05; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vc-title-en { margin: 0; font-size: 2.7mm; font-style: italic; color: #444; }
+.vc-people { margin: 1mm 0 0; display: grid; gap: 1.4mm; }
+.vc-people > div { display: grid; grid-template-columns: 10mm 1fr; align-items: end; gap: 1.5mm; }
+.vc-people dt { font-size: 2.5mm; font-weight: 600; }
+.vc-people dt .v-en { font-size: 2mm; font-weight: 400; }
+.vc-people dd { margin: 0; font-size: 3.5mm; font-weight: 600; border-bottom: 0.25mm solid #000; min-height: 5.5mm; overflow-wrap: anywhere; }
+.vc-desc, .vc-terms { margin: 0; font-size: 2.35mm; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.vc-desc { -webkit-line-clamp: 3; }
+.vc-terms { -webkit-line-clamp: 3; padding-left: 2mm; border-left: 0.5mm solid #000; }
+.vc-terms .v-en { display: inline; font-size: 1em; }
+.vc-thanks { margin: auto 0 0; font-size: 2.4mm; }
+.vc-thanks .v-en { font-size: 2mm; }
+
+.vc-stub { min-width: 0; display: flex; flex-direction: column; gap: 2mm; padding-left: 3.5mm; border-left: 0.3mm dashed #000; font-size: 2.2mm; }
+.vc-stub-no { margin: 0; font-family: Instrument, Georgia, serif; font-size: 6mm; line-height: 1; }
+.vc-label { margin: 0; font-weight: 600; }
+.vc-label .v-en { display: inline; margin-left: 1mm; font-weight: 400; }
+.vc-code { margin: -1mm 0 0.5mm; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 2.9mm; font-weight: 700; word-break: break-all; }
+.vc-field { color: #222; }
+.vc-field .v-en { font-size: 1.9mm; }
+.vc-line { display: block; height: 5mm; border-bottom: 0.25mm solid #000; margin-bottom: 0.6mm; }
+.vc-stub .vc-field:last-child { margin-top: auto; }
+
+@page voucher-compact { size: A4 landscape; margin: 0; }
+@media print {
+  .voucher-sheet-compact { page: voucher-compact; box-shadow: none; break-after: page; page-break-after: always; }
+  .voucher-sheet-compact:last-child { break-after: auto; page-break-after: auto; }
+}
+@media screen and (max-width: 1240px) {
+  .voucher-print.is-compact { overflow-x: auto; justify-content: start; }
+}
